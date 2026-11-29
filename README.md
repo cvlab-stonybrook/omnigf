@@ -22,8 +22,9 @@ all persons at once, the model then predicts:
 
 - [x] Training and evaluation code
 - [x] Pretrained weights ([Checkpoints](#checkpoints))
-- [ ] Extra annotation files: extended GazeFollow, refined GazeFollow semantic labels,
-      GazeHOI annotations, CLIP vocabularies (see [Data](#data))
+- [x] Annotation files: extended GazeFollow, refined GazeFollow semantic labels, CLIP
+      vocabularies ([StonyBrook-CVLab/omnigf-annotations](https://huggingface.co/datasets/StonyBrook-CVLab/omnigf-annotations))
+- [ ] GazeHOI annotations and CLIP vocabulary
 - [ ] Inference demo on arbitrary images
 
 ## Installation
@@ -62,26 +63,31 @@ data/
       gazefollow_train_with_semgaze_corrected.h5
       gazefollow_val_with_semgaze_corrected.h5
       gazefollow_test_with_semgaze.h5
-  vocab/                          (*) CLIP label embeddings
-    gazefollow/  train_vocab_embeddings.pt  train_label2id.json
-                 test_vocab_embeddings.pt   test_vocab_labels.json
-    gazehoi/     the same files, plus vocab2id.json
+  vocab/                          CLIP label embeddings
+    gazefollow/                   (*) train_vocab_embeddings.pt  train_label2id.json
+                                      test_vocab_embeddings.pt   test_vocab_labels.json
+    gazehoi/                      (+) the same files, plus vocab2id.json
   GazeHOI/                        images, plus
-    h5_annotations/               (*) gazehoi_{train,val,test}.h5
+    h5_annotations/               (+) gazehoi_{train,val,test}.h5
   gazefollow/  videoattentiontarget/  ChildPlay/  VideoCoAtt_Dataset/  ucolaeodb/
 ```
 
-- **Annotations:** from the [VSGaze dataset page](https://doi.org/10.34777/jggs-1128)
-  (Idiap).
+- **Annotations:** the VSGaze files from the
+  [VSGaze dataset page](https://doi.org/10.34777/jggs-1128) (Idiap). The files marked
+  (\*) are ours: the extended GazeFollow train file, the GazeFollow semantic labels
+  (SemGaze labels, refined for train and val) and the GazeFollow CLIP vocabulary. They
+  are on the Hugging Face Hub at
+  [StonyBrook-CVLab/omnigf-annotations](https://huggingface.co/datasets/StonyBrook-CVLab/omnigf-annotations)
+  and download into the layout above:
+  `hf download StonyBrook-CVLab/omnigf-annotations --repo-type dataset --local-dir data`.
 - **Images:** from each dataset's own release:
   [GazeFollow](https://www.dropbox.com/s/3ejt9pm57ht2ed4/gazefollow_extended.zip?dl=0),
   [VideoAttentionTarget](https://www.dropbox.com/s/8ep3y1hd74wdjy5/videoattentiontarget.zip?dl=0),
   [ChildPlay](https://www.idiap.ch/en/scientific-research/data/childplay-gaze),
   [VideoCoAtt](https://github.com/LifengFan/Shared-Attention) (we used the frames the
   dataset provides), [UCO-LAEO](https://github.com/AVAuco/ucolaeodb).
-- **(\*) Files we will release:** the extended GazeFollow train file, the GazeFollow
-  semantic labels (SemGaze labels, refined), the GazeHOI annotations and the CLIP
-  vocabularies. GazeHOI images are assembled from its source HOI datasets.
+- **(+) Not yet released:** the GazeHOI annotations and CLIP vocabulary. GazeHOI images
+  are assembled from its source HOI datasets.
 - **Head-encoder init:** training starts the head encoder from Idiap's
   [ResNet-18 Gaze360 model](https://doi.org/10.34777/bz8n-ps75); put it at
   `./checkpoints/gaze360_resnet18.pt` (`CKPT_ROOT`):
