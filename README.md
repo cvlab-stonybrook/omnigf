@@ -50,44 +50,46 @@ All launchers read paths from [`scripts/paths.sh`](scripts/paths.sh). By default
 everything lives under `./data` (`DATA_ROOT`), and every path can be overridden from the
 environment.
 
+Where each file comes from:
+[V] VSGaze annotations (Idiap); [O] OmniGF annotations (ours, released);
+[+] not yet released; [I] images from the original datasets.
+
 ```
 data/
-  VSGaze/                         annotation H5s from the VSGaze release
-    gazefollow_{train,val,test}.h5
-    vat_{train,val,test}.h5
-    childplay_{train,val,test}.h5
-    videocoatt_{train,val,test}.h5
-    uco_laeo_{train,val,test}.h5
-    gazefollow_train_extended.h5  (*) GazeFollow train with out-of-frame persons added
-    semgaze_merge/                (*) GazeFollow with semantic target labels
-      gazefollow_train_with_semgaze_corrected.h5
-      gazefollow_val_with_semgaze_corrected.h5
-      gazefollow_test_with_semgaze.h5
-  vocab/                          CLIP label embeddings
-    gazefollow/                   (*) train_vocab_embeddings.pt  train_label2id.json
-                                      test_vocab_embeddings.pt   test_vocab_labels.json
-    gazehoi/                      (+) the same files, plus vocab2id.json
-  GazeHOI/                        images, plus
-    h5_annotations/               (+) gazehoi_{train,val,test}.h5
-  gazefollow/  videoattentiontarget/  ChildPlay/  VideoCoAtt_Dataset/  ucolaeodb/
+  VSGaze/
+    gazefollow_{train,val,test}.h5                [V]
+    vat_{train,val,test}.h5                       [V]
+    childplay_{train,val,test}.h5                 [V]
+    videocoatt_{train,val,test}.h5                [V]
+    uco_laeo_{train,val,test}.h5                  [V]
+    gazefollow_train_extended.h5                  [O] adds out-of-frame persons
+    semgaze_merge/                                [O] GazeFollow semantic labels
+      gazefollow_train_with_semgaze_corrected.h5      (refined labels)
+      gazefollow_val_with_semgaze_corrected.h5        (refined labels)
+      gazefollow_test_with_semgaze.h5                 (original SemGaze labels)
+  vocab/                                          CLIP label embeddings
+    gazefollow/                                   [O] train/test vocab embeddings and labels
+    gazehoi/                                      [+] the same, for GazeHOI
+  GazeHOI/                                        [I] images
+    h5_annotations/                               [+] gazehoi_{train,val,test}.h5
+  gazefollow/  videoattentiontarget/  ChildPlay/  VideoCoAtt_Dataset/  ucolaeodb/   [I]
 ```
 
-- **Annotations:** the VSGaze files from the
-  [VSGaze dataset page](https://doi.org/10.34777/jggs-1128) (Idiap). The files marked
-  (\*) are ours: the extended GazeFollow train file, the GazeFollow semantic labels
-  (SemGaze labels, refined for train and val) and the GazeFollow CLIP vocabulary. They
-  are on the Hugging Face Hub at
+- **[V] VSGaze annotations:** download from the
+  [VSGaze dataset page](https://doi.org/10.34777/jggs-1128) and put the H5 files in
+  `data/VSGaze/`.
+- **[O] OmniGF annotations:** download from
   [StonyBrook-CVLab/omnigf-annotations](https://huggingface.co/datasets/StonyBrook-CVLab/omnigf-annotations)
-  and download into the layout above:
+  on the Hugging Face Hub. This command puts every file in the right place:
   `hf download StonyBrook-CVLab/omnigf-annotations --repo-type dataset --local-dir data`.
-- **Images:** from each dataset's own release:
+- **[I] Images:** from each dataset's own release:
   [GazeFollow](https://www.dropbox.com/s/3ejt9pm57ht2ed4/gazefollow_extended.zip?dl=0),
   [VideoAttentionTarget](https://www.dropbox.com/s/8ep3y1hd74wdjy5/videoattentiontarget.zip?dl=0),
   [ChildPlay](https://www.idiap.ch/en/scientific-research/data/childplay-gaze),
   [VideoCoAtt](https://github.com/LifengFan/Shared-Attention) (we used the frames the
   dataset provides), [UCO-LAEO](https://github.com/AVAuco/ucolaeodb).
-- **(+) Not yet released:** the GazeHOI annotations and CLIP vocabulary. GazeHOI images
-  are assembled from its source HOI datasets.
+- **[+] GazeHOI:** the annotations and CLIP vocabulary will be released later. Its
+  images are assembled from its source HOI datasets.
 - **Head-encoder init:** training starts the head encoder from Idiap's
   [ResNet-18 Gaze360 model](https://doi.org/10.34777/bz8n-ps75); put it at
   `./checkpoints/gaze360_resnet18.pt` (`CKPT_ROOT`):
