@@ -51,7 +51,7 @@ environment.
 
 Where each file comes from:
 [V] VSGaze annotations (Idiap); [O] OmniGF annotations (ours);
-[I] images from the original datasets.
+[I] images from the original datasets; [-] not included in this release.
 
 ```
 data/
@@ -68,6 +68,9 @@ data/
       gazefollow_test_with_semgaze.h5                 (original SemGaze labels)
   vocab/                                          CLIP label embeddings
     gazefollow/                                   [O] train/test vocab embeddings and labels
+    gazehoi/                                      [-] the same, for GazeHOI
+  GazeHOI/                                        [I] images
+    h5_annotations/                               [-] gazehoi_{train,val,test}.h5
   gazefollow/  videoattentiontarget/  ChildPlay/  VideoCoAtt_Dataset/  ucolaeodb/   [I]
 ```
 
@@ -84,6 +87,8 @@ data/
   [ChildPlay](https://www.idiap.ch/en/scientific-research/data/childplay-gaze),
   [VideoCoAtt](https://github.com/LifengFan/Shared-Attention) (we used the frames the
   dataset provides), [UCO-LAEO](https://github.com/AVAuco/ucolaeodb).
+- **[-] GazeHOI:** the GazeHOI launchers read these files, which are not included in this
+  release. GazeHOI images are assembled from its source HOI datasets.
 - **Head-encoder init:** training starts the head encoder from Idiap's
   [ResNet-18 Gaze360 model](https://doi.org/10.34777/bz8n-ps75); put it at
   `./checkpoints/gaze360_resnet18.pt` (`CKPT_ROOT`):
