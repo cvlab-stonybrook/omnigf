@@ -24,7 +24,6 @@ all persons at once, the model then predicts:
 - [x] Pretrained weights ([Checkpoints](#checkpoints))
 - [x] Annotation files: extended GazeFollow, refined GazeFollow semantic labels, CLIP
       vocabularies ([StonyBrook-CVLab/omnigf-annotations](https://huggingface.co/datasets/StonyBrook-CVLab/omnigf-annotations))
-- [ ] GazeHOI annotations and CLIP vocabulary
 - [ ] Inference demo on arbitrary images
 
 ## Installation
@@ -51,8 +50,8 @@ everything lives under `./data` (`DATA_ROOT`), and every path can be overridden 
 environment.
 
 Where each file comes from:
-[V] VSGaze annotations (Idiap); [O] OmniGF annotations (ours, released);
-[+] not yet released; [I] images from the original datasets.
+[V] VSGaze annotations (Idiap); [O] OmniGF annotations (ours);
+[I] images from the original datasets.
 
 ```
 data/
@@ -69,9 +68,6 @@ data/
       gazefollow_test_with_semgaze.h5                 (original SemGaze labels)
   vocab/                                          CLIP label embeddings
     gazefollow/                                   [O] train/test vocab embeddings and labels
-    gazehoi/                                      [+] the same, for GazeHOI
-  GazeHOI/                                        [I] images
-    h5_annotations/                               [+] gazehoi_{train,val,test}.h5
   gazefollow/  videoattentiontarget/  ChildPlay/  VideoCoAtt_Dataset/  ucolaeodb/   [I]
 ```
 
@@ -88,8 +84,6 @@ data/
   [ChildPlay](https://www.idiap.ch/en/scientific-research/data/childplay-gaze),
   [VideoCoAtt](https://github.com/LifengFan/Shared-Attention) (we used the frames the
   dataset provides), [UCO-LAEO](https://github.com/AVAuco/ucolaeodb).
-- **[+] GazeHOI:** the annotations and CLIP vocabulary will be released later. Its
-  images are assembled from its source HOI datasets.
 - **Head-encoder init:** training starts the head encoder from Idiap's
   [ResNet-18 Gaze360 model](https://doi.org/10.34777/bz8n-ps75); put it at
   `./checkpoints/gaze360_resnet18.pt` (`CKPT_ROOT`):
@@ -170,19 +164,17 @@ labels.
 | SemGaze\* | 0.109 | 0.053 | 0.527 | 0.598 |
 | **OmniGF** | **0.092** | **0.040** | **0.649** | **0.739** |
 
-**Training.** Both models are fine-tuned from the GazeFollow model above
+**Training.** The model is fine-tuned from the GazeFollow model above
 (`train_gazefollow.sh`).
 
 ```bash
-bash scripts/finetune_semantic_gazefollow.sh      # GazeFollow, 8 epochs, about 2 h each
-bash scripts/finetune_semantic_gazehoi.sh         # GazeHOI (Table 5)
+bash scripts/finetune_semantic_gazefollow.sh      # 8 epochs, about 2 h each
 ```
 
 **Evaluation.**
 
 ```bash
 bash scripts/test_semantic_gazefollow.sh
-CKPT=/path/to/your.ckpt bash scripts/test_semantic_gazehoi.sh   # Table 5, a model from finetune_semantic_gazehoi.sh
 ```
 
 ### Social gaze prediction
