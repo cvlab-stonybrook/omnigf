@@ -248,3 +248,8 @@ Our code is based on [MTGS](https://github.com/idiap/MTGS)
 ([Gupta et al., NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/1caf09c9f4e6b0150b06a07e77f2710c-Abstract-Conference.html)),
 whose data loaders, head encoder and evaluation metrics OmniGF reuses. We thank the
 authors for releasing their code.
+
+## Contact
+
+For questions about the code or the paper, please contact Qiaomu Miao at
+[qiamiao@cs.stonybrook.edu](mailto:qiamiao@cs.stonybrook.edu).
