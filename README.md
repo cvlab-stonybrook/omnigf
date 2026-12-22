@@ -1,7 +1,7 @@
 # OmniGF
 
 This is the official code implementation for **OmniGF: A Dual-Branch Vision-Language Framework for Unified Gaze Following** accepted to NeurIPS 2026 as a Spotlight
-([paper](https://arxiv.org/abs/2605.26399)).
+([paper](https://arxiv.org/abs/2605.26399), [project page](https://cvlab-stonybrook.github.io/omnigf/)).
 
 OmniGF builds on Qwen3-VL-4B-Instruct, adapted with LoRA (rank 16 on `q_proj` /
 `v_proj`). Each person in the image gets a prompt line with their head box and a gaze
