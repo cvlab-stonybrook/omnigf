@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGF: A Dual-Branch Vision-Language Framework for Unified Gaze Following</title>
+<meta name="claude:search" content="Project page for a computer-vision research paper on a vision-language model that predicts where, at what, and how people look in an image. Visitors see a method diagram, short results tables and example predictions, with links to the paper, code, model weights and BibTeX. White page with a deep plum header. Also called an academic paper website or project homepage.">
+<meta name="description" content="OmniGF: one unified VLM for single-pass multi-person spatial, semantic, and social gaze reasoning. NeurIPS 2026 Spotlight.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OmniGF: A Dual-Branch Vision-Language Framework for Unified Gaze Following">
+<meta property="og:description" content="One unified VLM for single-pass multi-person spatial, semantic, and social gaze reasoning. NeurIPS 2026 Spotlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1d1726;--mut:#5d5569;--line:#e4dfeb;--tint:#f5f1fa;--hl:#ebe2f7;--acc:#5f35a8;--plum:#2a1745;--code:#f8f5fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#120c1a;--ink:#ece7f3;--mut:#aaa2b8;--line:#2f273a;--tint:#1a1424;--hl:#2c2142;--acc:#c6a6ff;--plum:#1f1036;--code:#1c1527}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#120c1a;--ink:#ece7f3;--mut:#aaa2b8;--line:#2f273a;--tint:#1a1424;--hl:#2c2142;--acc:#c6a6ff;--plum:#1f1036;--code:#1c1527}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--acc);text-underline-offset:2px}
+:focus-visible{outline:3px solid #ff9a5c;outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;line-height:1.15}
+h2{font-size:clamp(24px,2.4vw,30px);font-weight:700}
+h3{font-size:17px;font-weight:650;margin:0 0 6px}
+p{margin:0 0 14px}
+sub{font-size:.72em}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(40px,5vw,68px)}
+section.tint{background:var(--tint)}
+.lede{max-width:72ch;margin:10px 0 24px}
+.note{font-size:14.5px;color:var(--mut);margin:10px 0 0}
+.scroll{overflow-x:auto}
+
+/* header */
+.hero{background:var(--plum);color:#fff;text-align:center;padding-block:clamp(36px,5vw,60px) clamp(28px,4vw,48px)}
+.venue{display:inline-block;margin:0 0 16px;padding:4px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:14.5px;font-weight:600;color:#ffd5bf}
+.hero h1{font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:-.01em;max-width:26ch;margin:0 auto;text-wrap:balance}
+.authors{font-size:clamp(17px,1.5vw,19px);margin:20px 0 2px}
+.authors a{color:#fff;text-decoration:none}
+.authors a:hover{color:#ffd5bf}
+.aff{color:#d8cdea;margin:0}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#2a1745;font-weight:600;font-size:15.5px;text-decoration:none}
+.btn:hover{background:#efe5fb}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tagline{font-size:clamp(18px,1.7vw,21px);font-weight:500;max-width:46ch;margin:0 auto 22px;text-wrap:balance}
+.hero figcaption{color:#d8cdea;font-size:14.5px;margin-top:8px;text-align:left}
+.hero figcaption b{color:#fff}
+.hero img{border-radius:8px}
+
+/* image rows: equal heights, no cropping */
+.row{display:flex;gap:14px;align-items:flex-start}
+.row>figure{flex:var(--a) 1 0;margin:0}
+@media (max-width:720px){.row{flex-direction:column}.row>figure{flex:none;width:100%}}
+.gal{margin-top:28px}
+.gal img{border-radius:6px;background:var(--line)}
+figcaption{font-size:14.5px;color:var(--mut);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.gcap{font-size:14.5px;color:var(--mut);margin:12px 0 0}
+.zl{display:block;cursor:zoom-in}
+.hm .zl+.zl,.hm.on .zl:first-child{display:none}
+.hm.on .zl+.zl{display:block}
+.tog{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tog:hover{border-color:var(--acc)}
+.tog[aria-pressed=true]{background:var(--hl);border-color:var(--acc)}
+
+/* method */
+.panel{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(6px,1.5vw,18px);margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.cards h3{display:flex;gap:10px;align-items:center}
+.cards p{margin:0}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+@media (max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* tables */
+table.t{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;min-width:100%}
+.t th,.t td{padding:8px 14px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+.t thead th{font-weight:600;color:var(--mut);font-size:14.5px;vertical-align:bottom}
+.t thead th.g{color:var(--ink);border-bottom-color:var(--mut)}
+.t tbody th{text-align:left;font-weight:500}
+.t tr.ours>*{background:var(--hl)}
+.t tr.muted>*{color:var(--mut)}
+.t th:first-child{position:sticky;left:0;background:var(--bg)}
+.tint .t th:first-child{background:var(--tint)}
+.t tr.ours th:first-child{background:var(--hl)}
+@media (max-width:600px){table.t{font-size:13.5px}.t th,.t td{padding:7px 9px}}
+
+/* bibtex */
+.cmd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+.copy{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+.copy:hover{border-color:var(--acc)}
+
+
+dialog#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
+dialog#lb::backdrop{background:rgba(12,7,20,.88)}
+#lb img{max-width:96vw;max-height:88vh;width:auto;margin:0 auto;border-radius:6px;background:#fff}
+#lb button{position:fixed;top:12px;right:12px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#2a1745;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="venue">NeurIPS 2026 · Spotlight</p>
+    <h1>OmniGF: A Dual-Branch Vision-Language Framework for Unified Gaze Following</h1>
+    <p class="authors"><a href="https://qiaomu-miao.github.io/">Qiaomu Miao</a><sup>1</sup>, <a href="https://hao-yu-wu.github.io/">Haoyu Wu</a><sup>1</sup>, <a href="https://jingyixu.net/">Jingyi Xu</a><sup>1</sup>, <a href="https://www.minhhoai.net/index.html">Minh Hoai</a><sup>2</sup>, <a href="https://www3.cs.stonybrook.edu/~samaras/">Dimitris Samaras</a><sup>1</sup></p>
+    <p class="aff"><sup>1</sup>Stony Brook University &nbsp;&nbsp; <sup>2</sup>Adelaide University</p>
+    <nav class="links" aria-label="Paper resources">
+      <a class="btn" href="https://arxiv.org/abs/2605.26399"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg>Paper</a>
+      <a class="btn" href="https://github.com/cvlab-stonybrook/omnigf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/StonyBrook-CVLab/omnigf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Weights</a>
+      <a class="btn" href="https://huggingface.co/datasets/StonyBrook-CVLab/omnigf-annotations"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Annotations</a>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h5v5c0 3-2 5-5 6M14 8h5v5c0 3-2 5-5 6"/></svg>BibTeX</a>
+    </nav>
+    <p class="tagline">One unified VLM for single-pass multi-person spatial, semantic, and social gaze reasoning.</p>
+    <div class="row"><figure style="--a:1.506"><a class="zl" href="static/img/hero_where.webp"><img src="static/img/hero_where.webp" width="640" height="425" alt="Soccer players running toward a ball, with a coloured line from each player&#x27;s head box to the predicted gaze point on the ball." decoding="async"></a><figcaption><span class="cap"><b>Where</b> each person looks</span></figcaption></figure><figure style="--a:1.502"><a class="zl" href="static/img/hero_what.webp"><img src="static/img/hero_what.webp" width="640" height="426" alt="A man bending over an open oven in a kitchen, labelled with the predicted category oven." decoding="async"></a><figcaption><span class="cap"><b>What</b> they look at</span></figcaption></figure><figure style="--a:1.778"><a class="zl" href="static/img/hero_social.webp"><img src="static/img/hero_social.webp" width="1280" height="720" alt="Players and a child in a baseball TV interview, with looking-at-each-other and shared-attention links drawn between their heads." decoding="async"></a><figcaption><span class="cap"><b>How</b> they look at each other</span></figcaption></figure></div>
+  </div>
+</header>
+
+<main>
+<section id="method">
+  <div class="wrap">
+    <h2>Method</h2>
+    <p class="lede">OmniGF fine-tunes Qwen3-VL-4B with LoRA and predicts the gaze of every person in the image in a single pass.</p>
+    <a class="zl panel" href="static/img/framework.svg"><img src="static/img/framework.svg" width="960" height="540" alt="OmniGF framework. Left: an input image with head boxes, a structured person prompt with a gaze_pad token per person, and a head encoder whose embeddings replace those tokens. Middle: the Qwen3-VL backbone with LoRA. Right: the structured language branch writes JSON per person; the gaze branch combines person tokens with image tokens for heatmaps, an in/out head and a pairwise social gaze head." decoding="async"></a>
+    <div class="cards">
+      <div>
+        <h3><span class="sw" style="background:#f3e600;box-shadow:inset 0 0 0 1.5px #333" aria-hidden="true"></span>Head token injection</h3>
+        <p>A gaze-pretrained head encoder embeds each person's head crop, and the embedding replaces the <code>&lt;|gaze_pad|&gt;</code> token in that person's prompt.</p>
+      </div>
+      <div>
+        <h3><span class="sw" style="background:#e9a6e3" aria-hidden="true"></span>Structured language branch</h3>
+        <p>The VLM writes one JSON answer per person: in/out status, gaze point and, for semantic gaze, the category of the target.</p>
+      </div>
+      <div>
+        <h3><span class="sw" style="background:#4a8fd8" aria-hidden="true"></span>Gaze branch</h3>
+        <p>Each person's hidden state is combined with the image tokens to decode a dense gaze heatmap, plus in/out and pairwise social gaze scores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gaze-following" class="tint">
+  <div class="wrap">
+    <h2>Gaze target estimation</h2>
+    <p class="lede">OmniGF has the lowest distance error on all three benchmarks and the best in/out AP on both video datasets, using RGB input only.</p>
+    <div class="scroll"><table class="t"><thead><tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2" class="g">GazeFollow</th><th scope="colgroup" colspan="2" class="g">VideoAttentionTarget</th><th scope="colgroup" colspan="2" class="g">ChildPlay</th></tr><tr><th scope="col">Avg Dist. ↓</th><th scope="col">Min Dist. ↓</th><th scope="col">Dist. ↓</th><th scope="col">AP ↑</th><th scope="col">Dist. ↓</th><th scope="col">AP ↑</th></tr></thead><tbody><tr><th scope="row">Sharingan</th><td>0.113</td><td>0.057</td><td>0.107</td><td>0.891</td><td>0.106</td><td>0.990</td></tr><tr><th scope="row">Gaze-LLE (ViT-L)</th><td>0.099</td><td>0.041</td><td>0.103</td><td>0.903</td><td>0.101</td><td>0.994</td></tr><tr class="ours"><th scope="row"><strong>OmniGF</strong></th><td><strong>0.091</strong></td><td><strong>0.040</strong></td><td><strong>0.096</strong></td><td><strong>0.923</strong></td><td><strong>0.090</strong></td><td><strong>0.996</strong></td></tr></tbody></table></div>
+    <p class="note">More baselines and metrics are in the paper.</p>
+    <div class="row gal"><figure class="hm" style="--a:1.502"><a class="zl" href="static/img/gf1_scene.webp"><img src="static/img/gf1_scene.webp" width="640" height="426" alt="People at a restaurant table, each with a head box and a line to their predicted gaze target." loading="lazy" decoding="async"></a><a class="zl" href="static/img/gf1_heat.webp"><img src="static/img/gf1_heat.webp" width="640" height="426" alt="Predicted gaze heatmap for one person at the restaurant table." loading="lazy" decoding="async"></a><figcaption><span class="cap">GazeFollow</span><button type="button" class="tog" aria-pressed="false">Show heatmap</button></figcaption></figure><figure class="hm" style="--a:1.778"><a class="zl" href="static/img/vat_scene.webp"><img src="static/img/vat_scene.webp" width="1280" height="720" alt="Six women on a TV panel, each with a head box and a line to their predicted gaze target." loading="lazy" decoding="async"></a><a class="zl" href="static/img/vat_heat.webp"><img src="static/img/vat_heat.webp" width="1280" height="720" alt="Predicted gaze heatmap for one person on the TV panel." loading="lazy" decoding="async"></a><figcaption><span class="cap">VideoAttentionTarget</span><button type="button" class="tog" aria-pressed="false">Show heatmap</button></figcaption></figure><figure class="hm" style="--a:1.778"><a class="zl" href="static/img/cp_scene.webp"><img src="static/img/cp_scene.webp" width="1280" height="720" alt="Two women and a baby sitting on an exercise ball, with lines to their predicted gaze targets." loading="lazy" decoding="async"></a><a class="zl" href="static/img/cp_heat.webp"><img src="static/img/cp_heat.webp" width="1280" height="720" alt="Predicted gaze heatmap for one of the women." loading="lazy" decoding="async"></a><figcaption><span class="cap">ChildPlay</span><button type="button" class="tog" aria-pressed="false">Show heatmap</button></figcaption></figure></div>
+    <p class="gcap">Each colour is one person, all predicted in one pass. Show heatmap: one person's heatmap, with the prediction in red and the ground truth in yellow.</p>
+  </div>
+</section>
+
+<section id="semantic">
+  <div class="wrap">
+    <h2>Semantic gaze prediction</h2>
+    <p class="lede">OmniGF also names what each person is looking at. On GazeFollow we refined the noisy training labels and retrained SemGaze on them (SemGaze*) for a fair comparison.</p>
+    <div class="scroll"><table class="t"><thead><tr><th scope="col">Method</th><th scope="col">Avg Dist. ↓</th><th scope="col">Min Dist. ↓</th><th scope="col">Acc@1 ↑</th><th scope="col">MultiAcc@1 ↑</th></tr></thead><tbody><tr><th scope="row">SemGaze</th><td>0.108</td><td>0.051</td><td>0.447</td><td>0.516</td></tr><tr><th scope="row">SemGaze*</th><td>0.109</td><td>0.053</td><td>0.527</td><td>0.598</td></tr><tr class="ours"><th scope="row"><strong>OmniGF</strong></th><td><strong>0.092</strong></td><td><strong>0.040</strong></td><td><strong>0.649</strong></td><td><strong>0.739</strong></td></tr></tbody></table></div>
+    <div class="row gal"><figure style="--a:1.502"><a class="zl" href="static/img/cmp_clock.webp"><img src="static/img/cmp_clock.webp" width="640" height="426" alt="A woman reaching up to a wall clock. OmniGF predicts clock, which is correct; SemGaze* predicts makeup mirror." loading="lazy" decoding="async"></a></figure><figure style="--a:1.509"><a class="zl" href="static/img/cmp_ball.webp"><img src="static/img/cmp_ball.webp" width="640" height="424" alt="A tennis player looking up at the ball above her racket. OmniGF predicts ball, which is correct; SemGaze* predicts racket." loading="lazy" decoding="async"></a></figure><figure style="--a:1.501"><a class="zl" href="static/img/cmp_painting.webp"><img src="static/img/cmp_painting.webp" width="683" height="455" alt="A woman looking at a painting of red flowers propped up outdoors. OmniGF predicts painting, which is correct; SemGaze predicts television." loading="lazy" decoding="async"></a></figure></div>
+    <p class="gcap">Selected examples where OmniGF is right and SemGaze is not. Green: OmniGF, red: SemGaze, yellow: ground truth.</p>
+  </div>
+</section>
+
+<section id="social" class="tint">
+  <div class="wrap">
+    <h2>Social gaze prediction</h2>
+    <p class="lede">For every pair of people, OmniGF predicts looking at humans (LAH), looking at each other (LAEO) and shared attention (SA), end to end with gaze localization.</p>
+    <div class="scroll"><table class="t"><thead><tr><th scope="col">Method</th><th scope="col">Dist. ↓</th><th scope="col">AP<sub>IO</sub> ↑</th><th scope="col">F1<sub>LAH</sub> ↑</th><th scope="col">F1<sub>LAEO</sub> ↑</th><th scope="col">AP<sub>SA</sub> ↑</th></tr></thead><tbody><tr><th scope="row">MTGS</th><td>0.107</td><td>0.940</td><td>0.795</td><td>0.590</td><td>0.576</td></tr><tr class="ours"><th scope="row"><strong>OmniGF</strong></th><td><strong>0.098</strong></td><td><strong>0.992</strong></td><td><strong>0.814</strong></td><td><strong>0.742</strong></td><td><strong>0.787</strong></td></tr><tr class="muted"><th scope="row">OmniGF (released checkpoint)</th><td>0.099</td><td>0.992</td><td>0.816</td><td>0.756</td><td>0.758</td></tr></tbody></table></div>
+    <div class="row gal"><figure style="--a:1.778"><a class="zl" href="static/img/soc_vat_1.webp"><img src="static/img/soc_vat_1.webp" width="1280" height="720" alt="A man and a woman holding a baby look at each other, linked as LAEO." loading="lazy" decoding="async"></a></figure><figure style="--a:1.778"><a class="zl" href="static/img/soc_laeo_3.webp"><img src="static/img/soc_laeo_3.webp" width="1280" height="720" alt="Two men talking at a table, linked as looking at each other." loading="lazy" decoding="async"></a></figure><figure style="--a:1.778"><a class="zl" href="static/img/soc_childplay_2.webp"><img src="static/img/soc_childplay_2.webp" width="1280" height="720" alt="Two women and a baby, with labels for who looks at whom and shared attention." loading="lazy" decoding="async"></a></figure></div>
+    <p class="gcap">Solid blue lines: looking at each other. Dashed purple lines: shared attention.</p>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap">
+    <div class="cmd"><h2>BibTeX</h2><button type="button" class="copy" data-copy="bib">Copy</button></div>
+<pre id="bib">@inproceedings{miao2026omnigf,
+  title     = {OmniGF: A Dual-Branch Vision-Language Framework for Unified Gaze Following},
+  author    = {Miao, Qiaomu and Wu, Haoyu and Xu, Jingyi and Hoai, Minh and Samaras, Dimitris},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</pre>
+  </div>
+</section>
+</main>
+
+
+<dialog id="lb" aria-label="Enlarged image"><button type="button">Close</button><img alt=""></dialog>
+
+<script>
+{
+  const lb = document.getElementById('lb');
+  const lbImg = lb.querySelector('img');
+
+  document.addEventListener('click', e => {
+    const link = e.target.closest('.zl');
+    if (!link || typeof lb.showModal !== 'function') return;
+    e.preventDefault();
+    const img = link.querySelector('img');
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lb.showModal();
+  });
+  lb.addEventListener('click', () => lb.close());
+
+  for (const b of document.querySelectorAll('.tog')) {
+    b.addEventListener('click', () => {
+      const on = b.closest('figure').classList.toggle('on');
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? 'Show all people' : 'Show heatmap';
+    });
+  }
+
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      const el = document.getElementById(b.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        b.textContent = 'Copied';
+      } catch (_) {
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        b.textContent = 'Selected';
+      }
+      setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+    });
+  }
+}
+</script>
+</body>
+</html>
